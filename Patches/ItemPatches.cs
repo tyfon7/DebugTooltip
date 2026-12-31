@@ -1,11 +1,9 @@
 ﻿using System.Reflection;
-using EFT.InventoryLogic;
 using EFT.UI;
 using EFT.UI.DragAndDrop;
 using EFT.UI.WeaponModding;
 using HarmonyLib;
-using SPT.Reflection.Patching;
-using UnityEngine;
+using SPTushonka.Reflection.Patching;
 using UnityEngine.EventSystems;
 
 namespace DebugTooltip;
@@ -82,7 +80,7 @@ internal class ItemPatches
             }
 
             hoverTrigger.OnHoverStart += OnHoverStart;
-            new R.UIElement(__instance).UI.AddDisposable(() => hoverTrigger.OnHoverStart -= OnHoverStart);
+            __instance.AddDisposable(() => hoverTrigger.OnHoverStart -= OnHoverStart);
 
             hoverTrigger.OnHoverEnd -= OnHoverEnd;
             hoverTrigger.OnHoverEnd += OnHoverEnd;
@@ -160,7 +158,7 @@ internal class ItemPatches
         }
 
         [PatchPostfix]
-        public static void Postfix(ModdingScreenSlotView __instance, Slot ____slot)
+        public static void Postfix(ModdingScreenSlotView __instance)
         {
             var hoverTrigger = __instance._tooltipHoverArea.GetComponent<HoverTrigger>();
             if (hoverTrigger == null)
@@ -170,15 +168,15 @@ internal class ItemPatches
 
             void OnHoverStart(PointerEventData eventData)
             {
-                if (Settings.ShowDebugInfo.Value && ____slot.ContainedItem == null)
+                if (Settings.ShowDebugInfo.Value && __instance._slot.ContainedItem == null)
                 {
-                    DebugTooltip.SetDebugInfo(new EmptySlotDebugInfo(____slot));
+                    DebugTooltip.SetDebugInfo(new EmptySlotDebugInfo(__instance._slot));
                     ItemUiContext.Instance.Tooltip.Show(string.Empty);
                 }
             }
 
             hoverTrigger.OnHoverStart += OnHoverStart;
-            new R.UIElement(__instance).UI.AddDisposable(() => hoverTrigger.OnHoverStart -= OnHoverStart);
+            __instance.AddDisposable(() => hoverTrigger.OnHoverStart -= OnHoverStart);
 
             hoverTrigger.OnHoverEnd -= OnHoverEnd;
             hoverTrigger.OnHoverEnd += OnHoverEnd;

@@ -1,4 +1,5 @@
-﻿using System.Reflection;
+﻿using System;
+using System.Reflection;
 using System.Text.RegularExpressions;
 using HarmonyLib;
 using UnityEngine;
@@ -12,6 +13,10 @@ internal class TooltipCopier : MonoBehaviour
     private string _longText;
 
     private static PropertyInfo SystemCopyBufferProperty;
+
+    public TooltipCopier(IntPtr pointer) : base(pointer)
+    {
+    }
 
     public void Awake()
     {

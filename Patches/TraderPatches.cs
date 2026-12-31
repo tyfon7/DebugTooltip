@@ -1,8 +1,7 @@
 ﻿using System.Reflection;
-using EFT;
 using EFT.UI;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 
 namespace DebugTooltip;
 
@@ -23,14 +22,14 @@ internal class TraderPatches
         }
 
         [PatchPostfix]
-        public static void Postfix(Profile.TraderInfo ____trader)
+        public static void Postfix(TraderCard __instance)
         {
             if (!Settings.ShowDebugInfo.Value)
             {
                 return;
             }
 
-            DebugTooltip.SetDebugInfo(new TraderDebugInfo(____trader));
+            DebugTooltip.SetDebugInfo(new TraderDebugInfo(__instance._trader));
             ItemUiContext.Instance.Tooltip.Show(string.Empty);
         }
     }

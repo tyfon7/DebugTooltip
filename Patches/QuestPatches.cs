@@ -2,7 +2,7 @@
 using EFT.Quests;
 using EFT.UI;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using UnityEngine.EventSystems;
 
 namespace DebugTooltip;
@@ -20,11 +20,11 @@ internal class QuestPatches
     {
         protected override MethodBase GetTargetMethod()
         {
-            return AccessTools.Method(typeof(QuestListItem), nameof(QuestListItem.Init));
+            return AccessTools.Method(typeof(QuestListItemView), nameof(QuestListItemView.Init));
         }
 
         [PatchPostfix]
-        public static void Postfix(QuestListItem __instance, Quest quest)
+        public static void Postfix(QuestListItemView __instance, Quest quest)
         {
             var hoverTrigger = __instance.GetOrAddComponent<HoverTrigger>();
 
@@ -38,7 +38,7 @@ internal class QuestPatches
             }
 
             hoverTrigger.OnHoverStart += OnHoverStart;
-            new R.UIElement(__instance).UI.AddDisposable(() => hoverTrigger.OnHoverStart -= OnHoverStart);
+            __instance.AddDisposable(() => hoverTrigger.OnHoverStart -= OnHoverStart);
 
             hoverTrigger.OnHoverEnd -= OnHoverEnd;
             hoverTrigger.OnHoverEnd += OnHoverEnd;
@@ -72,7 +72,7 @@ internal class QuestPatches
             }
 
             hoverTrigger.OnHoverStart += OnHoverStart;
-            new R.UIElement(__instance).UI.AddDisposable(() => hoverTrigger.OnHoverStart -= OnHoverStart);
+            __instance.AddDisposable(() => hoverTrigger.OnHoverStart -= OnHoverStart);
 
             hoverTrigger.OnHoverEnd -= OnHoverEnd;
             hoverTrigger.OnHoverEnd += OnHoverEnd;
@@ -106,7 +106,7 @@ internal class QuestPatches
             }
 
             hoverTrigger.OnHoverStart += OnHoverStart;
-            new R.UIElement(__instance).UI.AddDisposable(() => hoverTrigger.OnHoverStart -= OnHoverStart);
+            __instance.AddDisposable(() => hoverTrigger.OnHoverStart -= OnHoverStart);
 
             hoverTrigger.OnHoverEnd -= OnHoverEnd;
             hoverTrigger.OnHoverEnd += OnHoverEnd;
